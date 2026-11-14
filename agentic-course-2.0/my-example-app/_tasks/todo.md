@@ -2036,3 +2036,23 @@ Plan: `.claude/plans/t10-weekly-run.md`. Founder's decisions, asked before plann
   company-only ones listed to get contacts first. Passes `load_roster`
 - [ ] Human: unpause dev Supabase · install the plists · roster review → dry-run → apply · agree who works
   the tasks daily · re-read M5 on 2026-11-27
+
+### Jobs live, daily sync green, trade-show roster dry-run (2026-11-14)
+
+- [x] Old `cadence-sync` booted out, its plist moved to `~/lpe/launchd/retired-cadence-sync.plist`;
+  `daily-sync` and `friday-report` bootstrapped. `weekly-run` still not loaded
+- **Supabase:** "healthy" in the dashboard came well before the database answered. First the project hostname
+  didn't resolve, then the API was up while the pooler still said `tenant/user … not found` (on both
+  `aws-0` and `aws-1`; the direct host is IPv6-only, which this Mac can't reach). A few minutes later
+  `aws-0` answered with no `.env` change. All 17 `cadence_state` rows survived (14 adopted, 3 parked)
+- [x] `daily-sync` kickstart, run 5: exit 0. Promotion sync read 0 (nothing promoted yet). Cadence sync
+  checked 14, closed 0, all 14 now 35 days overdue. Runs 1–4 failed on the pooler and each fired the alert
+- [x] `lpe cadence adopt --roster ~/lpe/adopt-2026-11-tradeshow.toml --dry-run`: would adopt 8, park 0,
+  already enrolled 0, failed 0; every one starts `1/3 call` and the 2026-10-18 booth notes are ignored as intended
+- [x] Two contacts were each linked to duplicate companies created seconds apart (two web domains). The
+  roster now sets `company` to the record matching the contact's email domain: Jorge Martinez →
+  353589155527 (`primecrest.co`), Michael Ludwig → 353576466110 (`mrbcg.com`). Re-run: no warnings
+- [ ] Human: check each roster contact's timeline (who-said-what came from note text only) → apply (writes 8
+  tasks; Monday morning for a clean start) · merge the PrimeCrest and MRB duplicates (353577179897,
+  353570784999) · confirm the failure notification appeared · agree who works the tasks daily · re-read M5
+  on 2026-11-27
