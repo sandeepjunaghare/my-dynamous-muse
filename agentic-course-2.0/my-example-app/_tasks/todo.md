@@ -2056,3 +2056,19 @@ Plan: `.claude/plans/t10-weekly-run.md`. Founder's decisions, asked before plann
   tasks; Monday morning for a clean start) · merge the PrimeCrest and MRB duplicates (353577179897,
   353570784999) · confirm the failure notification appeared · agree who works the tasks daily · re-read M5
   on 2026-11-27
+
+### M5 re-read from HubSpot, a week early (2026-11-20)
+
+- **M5 still 0%.** All 14 `Cadence N/3 · …` tasks `NOT_STARTED`, due 2026-10-11 (40 days overdue), untouched
+  since the engine's own 10-11 update. 0 calls, emails or meetings logged portal-wide since 2026-10-10. The 14
+  adopted contacts have no activity after 2026-10-11 either, so no done-signal exists to sync (notes would
+  count: `app/cadence/sync.py:61-63`). Read-only; nothing written
+- **Trade-show roster not applied:** no new cadence tasks exist
+- **The selling went elsewhere:** 35 notes since 11-13, all on new relationships. About 20 from the Dallas
+  Electric Club program (11-13), with a referral to Majestic Turbo (outreach 11-16, follow-up call 11-20).
+  5 Energy Forum (11-18) follow-up emails sent from Outlook on 11-19, two of them asking for coffee in early Dec.
+  Real outbound work, but invisible to M5 because none of those contacts is in the cadence
+- **Read:** the touches aren't failing for lack of a tracker; the time is going to event networking instead of
+  the 14 fire prospects. `weekly-run` stays unloaded
+- [ ] Human: decide on the 14 fire prospects (work them, or `lpe cadence park`) · decide whether to adopt
+  the event contacts (trade-show 8, plus an Energy Forum roster) so follow-ups already being done get tracked
