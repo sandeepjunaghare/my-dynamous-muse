@@ -2072,3 +2072,24 @@ Plan: `.claude/plans/t10-weekly-run.md`. Founder's decisions, asked before plann
   the 14 fire prospects. `weekly-run` stays unloaded
 - [ ] Human: decide on the 14 fire prospects (work them, or `lpe cadence park`) · decide whether to adopt
   the event contacts (trade-show 8, plus an Energy Forum roster) so follow-ups already being done get tracked
+
+### CRM opportunity scan, `crm-event-roster` skill, Energy Forum roster (2026-11-29)
+
+- [x] `/opportunity-scan` over 2026-10-01 → 11-29, theme HubSpot/CRM busywork:
+  `.claude/reports/opportunity-scan-2026-11-29-crm.html`. Main finding: the 35 event notes of 11-13 → 11-19
+  were written outside Claude Code (no HubSpot prompt in `history.jsonl` that week), so this scan saw only part
+  of the work; rerun it over that surface's logs. Ranked: (1) event → roster skill, (2) M5 and overdue count in
+  the Friday report (`app/runs/report.py` prints neither; a code ticket), (3) call sheet, wait for a second use,
+  (4) the "no HubSpot writes" rule is memory-only: no `.claude/settings.json`, so `pre_tool_use.py` isn't wired
+- [x] `.claude/skills/crm-event-roster/SKILL.md` (`b1a27f6`): event notes → draft roster in `~/lpe`, dry-run,
+  stop before apply; HubSpot read-only
+- [x] Tested on the Energy Forum (11-18): `~/lpe/adopt-2026-11-energy-forum.toml`, dry-run would adopt 3
+  (David Williamson, Anil Kumar, Bobby Flournoy), failed 0, no warnings. Left out: Gary Knapp (lukewarm), Wesley
+  Adams (EAG, a partner, not a prospect), 2 speakers not met
+- [x] The test fixed four things in the skill: engaged is judged by what the contact said, not what was sent;
+  a partner group; company picks wait for the dry-run's warnings; open hand tasks go in the handover
+- **Found by the dry-run:** the three already have 5 open hand tasks ("Nudge … to book a Frisco meeting",
+  "Follow up: … Plano coffee", "Check in: …"), so event follow-ups are tracked, just outside the cadence
+- [ ] Human: check the three timelines → decide cadence vs. waiting on the coffee asks → apply (Monday) →
+  close the 5 hand tasks · trade-show roster still unapplied · decide on the 14 fire prospects · keep or
+  retire the "no HubSpot writes" rule (hook it if kept) · M5 in the Friday report as a ticket?
