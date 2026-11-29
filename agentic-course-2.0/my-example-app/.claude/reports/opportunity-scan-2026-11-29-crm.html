@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Opportunity Scan</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d1c1a; --muted: #6b6860; --line: #e6e2da;
+    --accent: #2f5d8a; --accent-soft: #e8eff6; --warn: #9a5b13; --warn-soft: #fbf1e3;
+    --ok: #3d6b45; --ok-soft: #e9f2ea; --code: #f3f1ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161513; --surface: #1e1d1a; --ink: #ecebe6; --muted: #a29f96; --line: #33312c;
+      --accent: #8fb6dc; --accent-soft: #1f2a36; --warn: #e0a861; --warn-soft: #2e2416;
+      --ok: #8cc296; --ok-soft: #1c2a1f; --code: #26241f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161513; --surface: #1e1d1a; --ink: #ecebe6; --muted: #a29f96; --line: #33312c;
+    --accent: #8fb6dc; --accent-soft: #1f2a36; --warn: #e0a861; --warn-soft: #2e2416;
+    --ok: #8cc296; --ok-soft: #1c2a1f; --code: #26241f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 56px 0 12px; }
+  h3 { font-size: 17px; margin: 24px 0 8px; }
+  p { margin: 0 0 14px; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.88em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: var(--code); padding: 14px 16px; border-radius: 8px; overflow-x: auto;
+    font-size: 13px; line-height: 1.5; margin: 0 0 16px; }
+  pre code { background: none; padding: 0; }
+  .lede { font-size: 18px; border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; margin: 0 0 32px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 8px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 26px; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px; margin: 0 0 20px; }
+  .card h3 { margin-top: 0; font-size: 19px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+    font-weight: 600; margin: 18px 0 6px; }
+  .callout { background: var(--warn-soft); border-radius: 10px; padding: 16px 18px; margin: 0 0 20px; }
+  .callout.blue { background: var(--accent-soft); }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .table-wrap { overflow-x: auto; }
+  .timeline { border-left: 2px solid var(--line); margin: 0 0 16px 6px; padding-left: 18px; }
+  .timeline div { margin: 0 0 10px; position: relative; }
+  .timeline div::before { content: ""; position: absolute; left: -24px; top: 8px; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--accent); }
+  .timeline .gap::before { background: var(--warn); }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Opportunity scan: HubSpot and CRM busywork</h1>
+<div class="meta">Proactive scan · Local Prospect Engine · window 2026-10-01 → 2026-11-29 · theme: HubSpot / CRM busywork</div>
+
+<p class="lede">Most of the CRM busywork in this window happened <strong>outside Claude Code</strong>, so this
+scan can see only part of it. In the part it can see, one pattern matters most: three networking events in five
+weeks each produced careful HubSpot notes, and none of them reached the cadence. That's why M5 reads 0% while
+real follow-ups are happening.</p>
+
+<div class="stats">
+  <div class="stat"><b>817</b><span>prompts in the window, all projects</span></div>
+  <div class="stat"><b>5</b><span>Claude Code sessions on this project still on disk (10-17 → 11-29)</span></div>
+  <div class="stat"><b>29</b><span>HubSpot connector calls, all read-only, across 2 sessions</span></div>
+  <div class="stat"><b>35</b><span>HubSpot notes written 11-13 → 11-19, <em>none</em> from Claude Code</span></div>
+</div>
+
+<h2>What was read</h2>
+<ul>
+  <li><strong>Capabilities:</strong> the Claude Code docs (features overview, memory, skills, hooks, subagents,
+    headless), plus this repo's <code>.claude/</code> layer: 38 skills, 6 agents, <code>pre_tool_use.py</code>
+    and the <code>piv-*</code> house style.</li>
+  <li><strong>Logs:</strong> <code>~/.claude/history.jsonl</code> filtered to the window, then grouped by project and by
+    CRM keywords. The project transcripts were reduced to tool-call counts and the HubSpot query inputs. Session
+    transcripts from before 10-17 have been pruned, so October is visible only through prompt history.</li>
+  <li><strong>The outcome side:</strong> HubSpot itself (the notes, tasks and contacts read for M5 on 11-20),
+    <code>~/lpe/</code> (rosters, the call sheet, <code>lpe-job.sh</code>) and <code>_tasks/todo.md</code>.</li>
+</ul>
+
+<h2>The blind spot to fix first</h2>
+<div class="callout">
+  <p><strong>The busiest CRM work isn't in these logs.</strong> Between 11-13 and 11-19, HubSpot gained 35 notes:</p>
+  <ul>
+    <li>About 20 people transcribed from the Dallas Electric Club meeting program.</li>
+    <li>Two brochures summarized.</li>
+    <li>Five Energy Forum business cards turned into contacts.</li>
+    <li>Five follow-up emails logged as notes.</li>
+  </ul>
+  <p>They read as AI-written: a uniform <code>Source: … Role: …</code> shape, and lines like <em>"Sandeep attended as
+  guest"</em>. Yet in that same window, <code>history.jsonl</code> holds no HubSpot prompt from any project; the only
+  Claude Code sessions were in <code>oip-org</code> and <code>ProprintAIAgent</code>. So this work ran on another
+  surface, most likely claude.ai with the HubSpot connector.</p>
+  <p style="margin:0"><strong>Recommendation:</strong> run this scan a second time over that surface's
+  conversations. That's where the transcription habit lives, and this report can't tell you what it costs you
+  per event.</p>
+</div>
+
+<h2>Opportunities, ranked by your theme</h2>
+
+<div class="card">
+  <h3>1 · Turn an event into a cadence roster</h3>
+  <div class="tags"><span class="tag">Skill</span><span class="tag warn">Highest value</span><span class="tag">3 events in 5 weeks</span></div>
+
+  <div class="label">What keeps happening</div>
+  <div class="timeline">
+    <div><b>10-18 trade show:</b> 22 companies and 15 contacts entered as notes. Not adopted.</div>
+    <div><b>11-13:</b> trade-show roster written by hand (<code>~/lpe/adopt-2026-11-tradeshow.toml</code>, 8 contacts). Along the
+      way, duplicate companies had to be resolved by email domain (PrimeCrest, MRB).</div>
+    <div><b>11-13 Dallas Electric Club:</b> about 20 contacts plus a referral. No roster.</div>
+    <div><b>11-18 Energy Forum:</b> 5 contacts, 5 follow-ups sent, two coffee asks. No roster.</div>
+    <div class="gap"><b>11-20:</b> M5 is still 0%. The follow-ups exist, but the cadence can't see them.</div>
+  </div>
+
+  <p>Each event ends with a HubSpot full of good notes and nothing scheduled. The one roster that was built took a
+  session of hand work and still isn't applied.</p>
+
+  <div class="label">The change</div>
+  <p>A project skill, <code>.claude/skills/crm-event-roster/SKILL.md</code>, shaped like the <code>piv-*</code> skills. Its steps:</p>
+  <ol>
+    <li>Find the event's notes by date and event name. Use one association query to get their contacts and companies.</li>
+    <li>For each contact, choose the company that matches the contact's email domain, and flag any duplicates
+      (the 11-13 lesson, written down once).</li>
+    <li>Propose who is engaged and which touch to start from (<code>1-call</code> by default), citing the note
+      text behind each choice.</li>
+    <li>Write <code>~/lpe/adopt-YYYY-MM-&lt;event&gt;.toml</code>, run <code>lpe cadence adopt --roster … --dry-run</code>,
+      and <strong>stop before apply</strong>.</li>
+  </ol>
+
+  <div class="label">Why a skill</div>
+  <p>Deciding who is "engaged" and where they start needs judgment and a human sign-off, so this isn't a hook
+  or a cron job. It also stays inside your rule that only <code>lpe</code> writes to HubSpot: the skill only
+  reads, and the engine writes on apply.</p>
+</div>
+
+<div class="card">
+  <h3>2 · Put M5 in the Friday report instead of re-deriving it by hand</h3>
+  <div class="tags"><span class="tag">Automation (existing)</span><span class="tag">2 hand reads</span></div>
+
+  <div class="label">What keeps happening</div>
+  <p>M5 was read by hand twice (11-14 and 11-20), both times with nearly the same query recipe:</p>
+  <pre><code>TASK    subject ~ "Cadence"            → status, due date
+CALL / EMAIL / MEETING  since adoption → counts
+NOTE    since adoption                 → then contacts/companies by association
+CONTACT associated with the 14 tasks   → last activity</code></pre>
+  <p>On the second read, the done-signal rule (whether notes count) had to be looked up again in
+  <code>app/cadence/sync.py:61-63</code> before the answer could be trusted.</p>
+
+  <div class="label">The change</div>
+  <p>The engine already computes the answer. Every daily sync records <code>touches_closed</code>, which the code calls
+  <em>"the source for metric M5"</em> (<code>app/cadence/schemas.py:231</code>). And the <code>friday-report</code>
+  launchd job already runs every week. But <code>app/runs/report.py</code> prints only the four playbook numbers:
+  no M5, no overdue count. Adding those two lines turns the hand read into something you receive, on the day
+  you'd look anyway.</p>
+
+  <div class="label">Why not a skill</div>
+  <p>A skill would encode the HubSpot query recipe, but it would check a number the engine already owns, and it
+  only runs when you remember to ask. The weekly automation already exists, so extend it. This one is a code
+  change (a ticket), not a new AI-layer file.</p>
+</div>
+
+<div class="card">
+  <h3>3 · The call sheet</h3>
+  <div class="tags"><span class="tag">Skill, if repeated</span><span class="tag ok">Wait for a 2nd use</span></div>
+  <p><code>~/lpe/call-sheet-2026-11-16.md</code> was built once, on 11-14. It's a good format: warmest prospects
+  first, the "never lead with AI" rule (E16), and how to log each touch so the 07:00 sync closes it. It cost 11
+  <strong>one-per-contact</strong> note searches, when one association query with <code>IN</code> (used two calls
+  earlier in the same session) would have returned them all.</p>
+  <p><strong>Recommendation:</strong> don't encode it yet. It has run once, and the sheet for 11-16 doesn't appear
+  to have been worked (M5 is unchanged). If a second sheet is ever wanted, make it a skill then: the format, the
+  single batched read, and the rule that the sheet tells you how to log each touch.</p>
+</div>
+
+<div class="card">
+  <h3>4 · Your "no HubSpot writes" rule is only a memory</h3>
+  <div class="tags"><span class="tag">Hook, or retire the rule</span><span class="tag warn">Needs your decision</span></div>
+  <p>The rule <em>"While the Local Prospect Engine is being built and tested, make no HubSpot writes via the
+  connector"</em> lives only in auto-memory. The connector in these sessions exposes
+  <code>manage_crm_objects</code>, <code>manage_custom_properties</code> and other write tools, and nothing stops
+  them from being called. The project ships <code>.claude/hooks/pre_tool_use.py</code>, but there is no
+  <code>.claude/settings.json</code>, so the hook isn't wired up (only <code>settings.json.example</code> exists).</p>
+  <p>The memory itself says <em>"Revisit once the engine is built"</em>, and T1–T13 have all shipped. So the
+  real choice is:</p>
+  <ul>
+    <li><strong>Keep the rule:</strong> make it a PreToolUse deny on <code>mcp__claude_ai_HubSpot__manage_.*</code>
+      in this project. A must-never belongs in a hook, not a memory, and a deny holds even in bypass mode.</li>
+    <li><strong>Retire it:</strong> delete the memory, so it stops shaping answers (it would block a skill
+      like #1 from ever offering to fix a duplicate company).</li>
+  </ul>
+</div>
+
+<h2>Looked at, not worth encoding</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Pattern</th><th>Evidence</th><th>Why not</th></tr>
+  <tr><td>Supabase paused, retries</td><td>4 prompts on 11-14 ("unpaused", "healthy now", "try again" ×2), plus three
+    weeks of silent daily-sync failures before that</td><td>Already fixed: <code>lpe-job.sh</code> now sends a
+    notification on failure. The leftover cost is the pooler being slow to come back, which no rule changes.</td></tr>
+  <tr><td>"Log it in todo.md → commit → push"</td><td>Around 6 times this month</td><td>Each round is three short prompts
+    and already fast. It's covered by your memories (sync main first, no attribution). Encoding it would save
+    seconds.</td></tr>
+  <tr><td>Supersede the 19 hand tasks</td><td>Offered on 10-10, declined</td><td>A one-off decision, not a pattern.</td></tr>
+</table>
+</div>
+
+<div class="callout blue">
+  <p style="margin:0"><strong>Biggest lever in one line:</strong> the gap isn't logging, it's the step after logging. You
+  already capture each event thoroughly. A roster skill (#1) and M5 in the Friday report (#2) connect that capture
+  to the cadence that's meant to make it pay off.</p>
+</div>
+
+<p class="muted" style="margin-top:40px;font-size:13px">Sources: <code>~/.claude/history.jsonl</code>; transcripts
+f276ed0c, e6a0e08f, 39f653c8, af39a2c6, 5fdfde8a; the HubSpot read of 2026-11-20; <code>~/lpe/</code>;
+<code>_tasks/todo.md</code>; <code>app/cadence/sync.py</code>, <code>schemas.py</code>; <code>app/runs/report.py</code>;
+code.claude.com docs.</p>
+
+</main>
+</body>
+</html>
